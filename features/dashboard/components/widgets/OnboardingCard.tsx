@@ -2,19 +2,17 @@
 
 import { useState, useOptimistic, useTransition } from "react";
 import { motion } from "framer-motion";
-import { Check, FileCheck } from "lucide-react";
+import { Check, FileCheckCorner } from "lucide-react";
 import type { OnboardingTask } from "../../types";
 import { cn } from "@/lib/utils";
 
 interface OnboardingCardProps {
   tasks: OnboardingTask[];
-  progress?: number;
   onTasksChange?: (tasks: OnboardingTask[]) => void;
 }
 
 export function OnboardingCard({
   tasks: initialTasks,
-  progress = 75,
   onTasksChange,
 }: OnboardingCardProps) {
   const [tasks, setTasks] = useState(initialTasks);
@@ -25,9 +23,10 @@ export function OnboardingCard({
   const [, startTransition] = useTransition();
 
   const completedCount = optimisticTasks.filter((t) => t.completed).length;
-  const liveProgress = Math.round(
-    (completedCount / optimisticTasks.length) * 100,
-  );
+  const displayProgress =
+    optimisticTasks.length === 0
+      ? 0
+      : Math.round((completedCount / optimisticTasks.length) * 100);
 
   const handleToggleTask = (id: string) => {
     const nextTasks = tasks.map((task) =>
@@ -42,37 +41,37 @@ export function OnboardingCard({
   };
 
   return (
-    <article className="flex min-h-[166px] flex-col rounded-xl border border-[var(--border)] bg-white p-4">
+    <article className="flex h-full flex-col rounded-lg border border-black/[0.08] bg-[#E7F3F8]/50 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)]">
       <div className="flex items-start gap-3">
-        <div className="flex h-[33px] w-[33px] shrink-0 items-center justify-center rounded-sm bg-[var(--accent-light)]">
-          <FileCheck
-            className="h-[18px] w-[18px] text-[var(--accent)]"
+        <div className="flex h-[33px] w-[33px] shrink-0 items-center justify-center rounded-full bg-[#4B5563]">
+          <FileCheckCorner
+            className="h-[18px] w-[18px] text-[#F9FAFB]"
             strokeWidth={1.75}
           />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold text-zinc-900">
+          <h3 className="text-sm font-semibold leading-[21px] text-[#0A0A0A]">
             Complete product demo
           </h3>
-          <p className="mt-0.5 text-xs text-zinc-500">
+          <p className="mt-0.5 text-xs leading-[18px] text-[#6B7280]">
             92% of users nailed Bitscale after this walkthrough
           </p>
         </div>
-        <span className="text-sm font-medium text-zinc-700">
-          {liveProgress || progress}%
+        <span className="text-sm font-medium leading-[21px] text-[#0A0A0A]">
+          {displayProgress}%
         </span>
       </div>
 
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-zinc-100">
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F4F6]">
         <motion.div
-          className="h-full rounded-full bg-[var(--accent)]"
+          className="h-full rounded-full bg-[#347FA9]"
           initial={false}
-          animate={{ width: `${liveProgress || progress}%` }}
+          animate={{ width: `${displayProgress}%` }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
         />
       </div>
 
-      <div className="mt-3 grid flex-1 grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+      <div className="mt-4 grid flex-1 grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {optimisticTasks.map((task) => (
           <button
             key={task.id}
@@ -84,20 +83,15 @@ export function OnboardingCard({
               className={cn(
                 "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full transition-colors duration-150",
                 task.completed
-                  ? "bg-[var(--accent)] text-white"
-                  : "border border-zinc-300 bg-white",
+                  ? "bg-[#347FA9] text-white"
+                  : "border border-[#D1D5DB] bg-white",
               )}
             >
               {task.completed && (
                 <Check className="h-2 w-2" strokeWidth={3} />
               )}
             </div>
-            <span
-              className={cn(
-                "truncate text-xs transition-colors duration-150",
-                task.completed ? "text-zinc-500 line-through" : "text-zinc-600",
-              )}
-            >
+            <span className="truncate text-xs leading-[18px] text-[#0A0A0A] transition-colors duration-150">
               {task.label}
             </span>
           </button>

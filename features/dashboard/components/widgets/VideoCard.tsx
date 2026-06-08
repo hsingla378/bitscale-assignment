@@ -1,81 +1,112 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
 import { Play } from "lucide-react";
+import {
+  getYoutubeThumbnail,
+  videoSlides,
+} from "../../data/video-slides";
 import { cn } from "@/lib/utils";
 
-const SLIDES = [
-  {
-    tag: "Latest from Bitscale",
-    title: "How to Integrate 2 Way HubSpot",
-    description:
-      "Before you start, make sure you have a HubSpot account and an API key ready for integration.",
-    posted: "Posted today",
-  },
-  {
-    tag: "Product update",
-    title: "Introducing BitAgent for GTM",
-    description:
-      "Automate signal detection, enrichment, and outreach in one AI-native workflow.",
-    posted: "Posted 2 days ago",
-  },
-  {
-    tag: "Playbook",
-    title: "Build your first enrichment grid",
-    description:
-      "Step-by-step walkthrough for importing leads and running live enrichment.",
-    posted: "Posted last week",
-  },
-] as const;
+const AUTO_SLIDE_MS = 5000;
 
 export function VideoCard() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const slide = SLIDES[activeSlide];
+  const [isPaused, setIsPaused] = useState(false);
+  const slide = videoSlides[activeSlide];
+
+  const goToSlide = useCallback((index: number) => {
+    setActiveSlide(index);
+  }, []);
+
+  const goToNextSlide = useCallback(() => {
+    setActiveSlide((current) => (current + 1) % videoSlides.length);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = window.setInterval(goToNextSlide, AUTO_SLIDE_MS);
+    return () => window.clearInterval(timer);
+  }, [goToNextSlide, isPaused]);
 
   return (
-    <article className="relative flex h-[166px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--accent-light)]">
-      <div className="absolute right-4 top-4 z-10 flex items-center gap-1.5">
-        {SLIDES.map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            aria-label={`Go to slide ${index + 1}`}
-            onClick={() => setActiveSlide(index)}
-            className={cn(
-              "rounded-full transition-all duration-200",
-              index === activeSlide
-                ? "h-1.5 w-3 bg-[var(--accent)]"
-                : "h-1.5 w-1.5 bg-[var(--accent)]/30 hover:bg-[var(--accent)]/50",
-            )}
+    <article
+      className="flex h-full flex-col overflow-hidden rounded-lg border border-black/[0.08] bg-[#E7F3F8]/50 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsPaused(false);
+        }
+      }}
+    >
+      <div className="flex items-center justify-between">
+        <p className="text-sm font-medium leading-[21px] tracking-[-0.15px] text-[#347FA9]">
+          Latest from Bitscale
+        </p>
+        <div className="flex items-center gap-1.5">
+          {videoSlides.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={`Go to slide ${index + 1}`}
+              onClick={() => goToSlide(index)}
+              className={cn(
+                "rounded-full transition-all duration-200",
+                index === activeSlide
+                  ? "h-1.5 w-6 bg-[#347FA9]"
+                  : "h-1.5 w-1.5 bg-[#8DBAD0] hover:bg-[var(--accent-muted)]/80",
+              )}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-4 flex min-h-[100px] flex-1 gap-4">
+        <a
+          href={slide.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Watch: ${slide.title}`}
+          className="group relative w-[30%] shrink-0 overflow-hidden rounded-md border border-black/[0.06] bg-[var(--accent-muted)]/25"
+        >
+          <Image
+            src={getYoutubeThumbnail(slide.videoId)}
+            alt=""
+            fill
+            sizes="(max-width: 1024px) 42vw, 210px"
+            className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
           />
-        ))}
-      </div>
-
-      <div className="relative w-[45%] shrink-0 bg-zinc-100/50">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-100/80 via-zinc-100 to-zinc-200" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 shadow-md transition-opacity hover:opacity-90">
-            <Play className="ml-0.5 h-3.5 w-3.5 fill-zinc-800 text-zinc-800" />
+          <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition-transform group-hover:scale-105">
+              <Play className="ml-0.5 h-3.5 w-3.5 fill-[#0A0A0A] text-[#0A0A0A]" />
+            </div>
           </div>
-        </div>
-      </div>
+        </a>
 
-      <div
-        key={activeSlide}
-        className="flex min-w-0 flex-1 flex-col justify-between p-4 transition-opacity duration-200"
-      >
-        <div>
-          <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--accent)]">
-            {slide.tag}
-          </p>
-          <h3 className="mt-1 text-sm font-semibold leading-snug text-zinc-900">
-            {slide.title}
-          </h3>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
-            {slide.description}
-          </p>
+        <div
+          key={slide.id}
+          className="flex min-w-0 flex-1 flex-col justify-between transition-opacity duration-200"
+        >
+          <div>
+            <a
+              href={slide.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="line-clamp-2 text-sm font-medium leading-[21px] text-[#0A0A0A] hover:text-[#347FA9]"
+            >
+              {slide.title}
+            </a>
+            <p className="mt-0.5 line-clamp-2 text-xs leading-[18px] text-[#6B7280]">
+              {slide.description}
+            </p>
+          </div>
+          <p className="text-[11px] leading-4 text-[#9CA3AF]">{slide.posted}</p>
         </div>
-        <p className="text-[11px] text-zinc-400">{slide.posted}</p>
       </div>
     </article>
   );

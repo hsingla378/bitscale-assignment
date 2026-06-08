@@ -53,17 +53,17 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
   };
 
   return (
-    <section className="rounded-xl border border-[var(--border)] bg-white">
-      <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 sm:flex-row sm:items-center sm:justify-between">
+    <section>
+      <div className="flex flex-col gap-3 border-b border-[var(--border)] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-6">
           <button
             type="button"
             onClick={() => setActiveTab("all")}
             className={cn(
-              "border-b-2 py-4 text-sm font-medium transition-colors",
+              "-mb-px border-b-2 py-3 text-sm font-medium transition-colors",
               activeTab === "all"
-                ? "border-[var(--accent)] text-[var(--accent)]"
-                : "border-transparent text-zinc-500 hover:text-zinc-900",
+                ? "border-[var(--accent)] text-[#0A0A0A]"
+                : "border-transparent text-[#6B7280] hover:text-zinc-900",
             )}
           >
             My Grids
@@ -72,10 +72,10 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
             type="button"
             onClick={() => setActiveTab("starred")}
             className={cn(
-              "border-b-2 py-4 text-sm font-medium transition-colors",
+              "-mb-px border-b-2 py-3 text-sm font-medium transition-colors",
               activeTab === "starred"
-                ? "border-[var(--accent)] text-[var(--accent)]"
-                : "border-transparent text-zinc-500 hover:text-zinc-900",
+                ? "border-[var(--accent)] text-[#0A0A0A]"
+                : "border-transparent text-[#6B7280] hover:text-zinc-900",
             )}
           >
             Starred
@@ -109,20 +109,20 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px]">
           <thead>
-            <tr className="border-b border-[var(--border)] bg-zinc-50/80">
-              <th className="py-2 pl-4 pr-4 text-left">
-                <div className="flex items-center gap-1.5 text-sm font-medium text-zinc-700">
+            <tr className="border-b border-[var(--border)]">
+              <th className="py-2.5 pl-0 pr-4 text-left">
+                <div className="flex items-center gap-1.5 text-sm font-medium text-[#6B7280]">
                   Name
                   <ArrowUp className="h-3 w-3 text-zinc-400" strokeWidth={2} />
                 </div>
               </th>
-              <th className="hidden py-2 pr-4 text-left text-sm font-medium text-zinc-700 md:table-cell">
+              <th className="hidden py-2.5 pr-4 text-left text-sm font-medium text-[#6B7280] md:table-cell">
                 Edited by
               </th>
-              <th className="hidden py-2 pr-4 text-left text-sm font-medium text-zinc-700 md:table-cell">
+              <th className="hidden py-2.5 pr-4 text-left text-sm font-medium text-[#6B7280] md:table-cell">
                 Last edited
               </th>
-              <th className="py-2 pr-4 text-right text-sm font-medium text-zinc-700">
+              <th className="py-2.5 pr-4 text-right text-sm font-medium text-[#6B7280]">
                 Actions
               </th>
             </tr>
