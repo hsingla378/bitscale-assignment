@@ -1,4 +1,4 @@
-import { ChevronsLeft, ChevronRight, ChevronUp, Rocket } from "lucide-react";
+import { ChevronRight, ChevronUp, Rocket } from "lucide-react";
 import { BitscaleLogo } from "@/components/ui/bitscale-logo";
 import { getNavIcon } from "@/lib/icons";
 import type { NavGroup } from "@/types/navigation";
@@ -39,7 +39,7 @@ export function SidebarNav({ groups }: SidebarNavProps) {
                         ? "bg-[#F3F4F6] font-medium text-[var(--accent)]"
                         : isDisabled
                           ? "cursor-not-allowed text-zinc-400 hover:bg-transparent"
-                          : "#1F2A37 hover:bg-zinc-50",
+                          : "text-[#1F2A37] hover:bg-zinc-50",
                     )}
                   >
                     <Icon
@@ -80,10 +80,10 @@ export function SidebarNav({ groups }: SidebarNavProps) {
 
 export function SidebarFooter() {
   return (
-    <div className="shrink-0 bg-[var(--surface-muted)] p-2">
+    <div className="shrink-0 p-2">
       <button
         type="button"
-        className="flex w-full flex-col gap-1 px-4 py-3 text-left transition-colors hover:bg-zinc-100/60"
+        className="flex w-full flex-col gap-1 px-4 py-3 text-left transition-colors hover:bg-zinc-100/60 bg-[var(--surface-muted)]"
       >
         <div className="flex items-center justify-between">
           <BitscaleLogo size="sm" />

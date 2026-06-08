@@ -17,6 +17,8 @@ export function Toast({ message, visible, onDismiss }: ToastProps) {
       {visible && (
         <motion.div
           role="status"
+          aria-live="polite"
+          aria-atomic="true"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 6 }}

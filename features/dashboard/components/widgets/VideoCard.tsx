@@ -33,7 +33,7 @@ export function VideoCard() {
 
   return (
     <article
-      className="flex h-full flex-col overflow-hidden rounded-lg border border-black/[0.08] bg-[#E7F3F8]/50 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)]"
+      className="flex h-full flex-col overflow-hidden rounded-lg bg-[#E7F3F8]/50 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -65,13 +65,13 @@ export function VideoCard() {
         </div>
       </div>
 
-      <div className="mt-4 flex min-h-[100px] flex-1 gap-4">
+      <div className="mt-4 flex min-h-[100px] flex-1 flex-col gap-4 min-[520px]:flex-row">
         <a
           href={slide.url}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Watch: ${slide.title}`}
-          className="group relative w-[30%] shrink-0 overflow-hidden rounded-md border border-black/[0.06] bg-[var(--accent-muted)]/25"
+          className="group relative aspect-video w-full shrink-0 overflow-hidden rounded-md border border-black/[0.06] bg-[var(--accent-muted)]/25 min-[520px]:aspect-auto min-[520px]:w-[30%]"
         >
           <Image
             src={getYoutubeThumbnail(slide.videoId)}

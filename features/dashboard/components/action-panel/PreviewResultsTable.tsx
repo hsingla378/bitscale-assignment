@@ -10,7 +10,7 @@ const TABLE_COLUMNS = [
   "LinkedIn URL",
   "Company",
   "Company URL",
-  "Company HEADCOUNT",
+  "Company Headcount",
 ] as const;
 
 const ROW_FADE = {

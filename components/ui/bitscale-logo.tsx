@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface BitscaleLogoProps {
@@ -12,10 +13,14 @@ const sizeClasses = {
 
 export function BitscaleLogo({ size = "md", className }: BitscaleLogoProps) {
   return (
-    <img
+    <Image
       src="/bitscale-logo.svg"
       alt="Bitscale Logo"
+      width={105}
+      height={22}
       className={cn("w-auto", sizeClasses[size], className)}
+      style={{ width: "auto" }}
+      priority
     />
   );
 }

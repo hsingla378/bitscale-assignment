@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getAvatarColor, getInitials } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 
@@ -23,9 +24,11 @@ export function UserAvatar({
 }: UserAvatarProps) {
   if (src) {
     return (
-      <img
+      <Image
         src={src}
         alt=""
+        width={28}
+        height={28}
         className={cn("shrink-0 rounded-full object-cover", sizeClasses[size], className)}
         aria-hidden="true"
       />
