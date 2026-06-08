@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Header, Sidebar } from "@/components/layout";
 import { ActionPanel, FindPeopleModal } from "./components/action-panel";
 import { MainGrid } from "./components/grids";
@@ -17,6 +17,7 @@ import {
 export function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [findPeopleOpen, setFindPeopleOpen] = useState(false);
+  const findPeopleTriggerRef = useRef<HTMLButtonElement>(null);
   const [tasks, setTasks] = useState<OnboardingTask[]>(initialOnboardingTasks);
 
   return (
@@ -31,9 +32,12 @@ export function DashboardLayout() {
       <div className="flex min-h-dvh min-w-0 flex-col lg:pl-[var(--sidebar-width)]">
         <Header onMenuClick={() => setSidebarOpen(true)} />
 
-        <main className="flex-1 overflow-y-auto p-4 md:p-[21px]">
-          <div className="flex w-full flex-col gap-5">
-            <ActionPanel onFindPeopleClick={() => setFindPeopleOpen(true)} />
+        <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-[21px]">
+          <div className="flex w-full min-w-0 flex-col gap-4 md:gap-5">
+            <ActionPanel
+              findPeopleTriggerRef={findPeopleTriggerRef}
+              onFindPeopleClick={() => setFindPeopleOpen(true)}
+            />
             <WidgetCards tasks={tasks} onTasksChange={setTasks} />
             <MainGrid rows={gridRows} />
           </div>
@@ -42,6 +46,7 @@ export function DashboardLayout() {
 
       <FindPeopleModal
         open={findPeopleOpen}
+        returnFocusRef={findPeopleTriggerRef}
         onClose={() => setFindPeopleOpen(false)}
         filters={filterFields}
       />

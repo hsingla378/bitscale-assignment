@@ -15,11 +15,11 @@ export function AgentPipeline({ status, activeStepIndex }: AgentPipelineProps) {
 
   return (
     <div className="border-b border-[var(--border)] bg-white">
-      <div className="flex flex-wrap items-center gap-3 px-5 py-3">
+      <div className="flex items-center gap-3 overflow-x-auto px-4 py-3 sm:px-5">
         <span className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
           BitAgent
         </span>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-max items-center gap-2">
           {enrichmentSteps.map((step, index) => {
             const isComplete =
               status === "complete" || activeStepIndex > index;

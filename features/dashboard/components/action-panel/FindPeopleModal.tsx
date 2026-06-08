@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type RefObject } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronDown,
   Eye,
+  Import,
   Loader2,
   Lock,
   Save,
@@ -44,18 +45,20 @@ interface FindPeopleModalProps {
   open: boolean;
   onClose: () => void;
   filters: FilterField[];
+  returnFocusRef?: RefObject<HTMLButtonElement | null>;
 }
 
 export function FindPeopleModal({
   open,
   onClose,
   filters,
+  returnFocusRef,
 }: FindPeopleModalProps) {
   const [filterValues, setFilterValues] = useState<Record<string, string>>({});
   const [expandedFilters, setExpandedFilters] = useState<Set<string>>(
     () => new Set(filters.map((f) => f.id)),
   );
-  const [saveToastVisible, setSaveToastVisible] = useState(false);
+  const [toast, setToast] = useState({ visible: false, message: "" });
 
   const {
     status,
@@ -69,7 +72,18 @@ export function FindPeopleModal({
   const handleClose = useCallback(() => {
     reset();
     onClose();
-  }, [onClose, reset]);
+    window.setTimeout(() => returnFocusRef?.current?.focus(), 0);
+  }, [onClose, reset, returnFocusRef]);
+
+  const showToast = useCallback((message: string) => {
+    setToast({ visible: true, message });
+    window.setTimeout(() => setToast({ visible: false, message: "" }), 3200);
+  }, []);
+
+  const handlePreview = useCallback(() => {
+    reset();
+    start();
+  }, [reset, start]);
 
   useEffect(() => {
     if (!open) {
@@ -81,7 +95,19 @@ export function FindPeopleModal({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") handleClose();
+      if (event.key === "Escape") {
+        handleClose();
+        return;
+      }
+
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key === "Enter" &&
+        status !== "running"
+      ) {
+        event.preventDefault();
+        handlePreview();
+      }
     };
     document.addEventListener("keydown", handleKeyDown);
 
@@ -89,16 +115,18 @@ export function FindPeopleModal({
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, handleClose, reset]);
-
-  const handlePreview = () => {
-    reset();
-    start();
-  };
+  }, [open, handleClose, reset, status, handlePreview]);
 
   const handleSaveSearch = () => {
-    setSaveToastVisible(true);
-    window.setTimeout(() => setSaveToastVisible(false), 3200);
+    showToast("Search saved — available in Saved Search");
+  };
+
+  const handleImportToGrid = () => {
+    showToast(`${totalCount} people imported to grid`);
+  };
+
+  const removeFilter = (id: string) => {
+    setFilterValues((prev) => ({ ...prev, [id]: "" }));
   };
 
   const toggleFilter = (id: string) => {
@@ -112,8 +140,15 @@ export function FindPeopleModal({
 
   const [keywordField, ...accordionFields] = filters;
   const isRunning = status === "running";
+  const isComplete = status === "complete";
   const hasResults = visibleResults.length > 0;
   const showEmptyState = status === "idle" && !hasResults;
+
+  const activeFilters = useMemo(
+    () =>
+      filters.filter((field) => (filterValues[field.id] ?? "").trim().length > 0),
+    [filters, filterValues],
+  );
 
   const resultLabel =
     status === "complete"
@@ -147,7 +182,7 @@ export function FindPeopleModal({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-              className="relative flex h-[min(704px,calc(100vh-32px))] w-full max-w-[1005px] flex-col overflow-hidden rounded-t-[8px] border border-[#DDE1E7] bg-white shadow-[0_18px_50px_rgba(15,23,42,0.2)] sm:w-[min(calc(100vw-64px),1005px)] sm:rounded-[8px]"
+              className="relative flex h-[100dvh] w-full max-w-[1005px] flex-col overflow-hidden rounded-t-[8px] border border-[#DDE1E7] bg-white shadow-[0_18px_50px_rgba(15,23,42,0.2)] sm:h-[min(704px,calc(100dvh-32px))] sm:w-[min(calc(100vw-64px),1005px)] sm:rounded-[8px]"
             >
               <button
                 type="button"
@@ -159,7 +194,7 @@ export function FindPeopleModal({
               </button>
 
               <header className="grid shrink-0 border-b border-[#E5E7EB] bg-white lg:h-[88px] lg:grid-cols-[363px_minmax(0,1fr)]">
-                <div className="flex items-start justify-between gap-4 px-[31px] pt-[32px]">
+                <div className="flex items-start justify-between gap-4 px-4 pb-3 pt-5 sm:px-[31px] lg:pb-0 lg:pt-[32px]">
                   <h2
                     id="find-people-title"
                     className="text-[17px] font-semibold leading-6 text-[#111827]"
@@ -175,25 +210,50 @@ export function FindPeopleModal({
                   </button>
                 </div>
 
-                <div className="flex flex-col justify-between gap-3 px-[30px] pb-[14px] pt-[12px]">
-                  <div className="flex justify-end mr-2">
+                <div className="flex flex-col justify-between gap-3 px-4 pb-3 pt-0 sm:px-[30px] lg:pb-[14px] lg:pt-[12px]">
+                  <div className="mr-8 flex justify-start sm:mr-2 sm:justify-end">
                     <div className="inline-flex h-[24px] items-center gap-1.5 rounded-full bg-[#FFF1E7] px-2.5 text-[12px] font-medium text-[#FF6B00]">
                       <Search className="h-3.5 w-3.5" strokeWidth={1.9} />
                       <span className="tabular-nums">8000/50000</span>
                     </div>
                   </div>
-                  <div className="flex min-w-0 items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                     <p
                       className={cn(
-                        "truncate text-[12px] leading-5 transition-colors",
+                        "min-w-[180px] flex-1 truncate text-[12px] leading-5 transition-colors",
                         isRunning ? "text-[var(--accent)]" : "text-[#4B5563]",
                       )}
                     >
                       {resultLabel}
                     </p>
-                    <div className="hidden shrink-0 items-center gap-1.5 text-[11px] font-medium text-[#DF8A16] sm:flex">
+                    {isComplete && (
+                      <motion.button
+                        key="import-to-grid"
+                        type="button"
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{
+                          opacity: 1,
+                          scale: 1,
+                          boxShadow: [
+                            "0 0 0 0 rgba(26, 86, 219, 0.4)",
+                            "0 0 0 6px rgba(26, 86, 219, 0)",
+                          ],
+                        }}
+                        transition={{
+                          opacity: { duration: 0.2 },
+                          scale: { duration: 0.2 },
+                          boxShadow: { duration: 0.8, repeat: 2 },
+                        }}
+                        onClick={handleImportToGrid}
+                        className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[4px] bg-[#1F2937] px-2.5 text-[12px] font-medium text-white transition-colors hover:bg-[#111827]"
+                      >
+                        <Import className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        Import to Grid
+                      </motion.button>
+                    )}
+                    <div className="hidden min-w-0 shrink-0 items-center gap-1.5 text-[11px] font-medium text-[#DF8A16] sm:flex">
                       <Lock className="h-3.5 w-3.5" strokeWidth={1.8} />
-                      <span className="whitespace-nowrap">
+                      <span className="truncate">
                         Unlock 100,000 leads with Enterprise Plan*
                       </span>
                     </div>
@@ -202,8 +262,8 @@ export function FindPeopleModal({
               </header>
 
               <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-                <aside className="flex w-full shrink-0 flex-col border-b border-[#E5E7EB] lg:w-[363px] lg:border-b-0 lg:border-r">
-                  <div className="flex-1 overflow-y-auto px-[30px] py-[18px]">
+                <aside className="flex max-h-[46dvh] w-full shrink-0 flex-col border-b border-[#E5E7EB] lg:max-h-none lg:w-[363px] lg:border-b-0 lg:border-r">
+                  <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-[30px] sm:py-[18px]">
                     {keywordField && (
                       <div className="border-b border-[#EEF0F3] pb-[16px]">
                         <div className="mb-2 flex items-center gap-2">
@@ -288,12 +348,12 @@ export function FindPeopleModal({
                     })}
                   </div>
 
-                  <div className="flex h-[60px] shrink-0 gap-3 border-t border-[#E5E7EB] bg-white px-[24px] py-[13px]">
+                  <div className="flex min-h-[60px] shrink-0 gap-3 border-t border-[#E5E7EB] bg-white px-4 py-[13px] sm:px-[24px]">
                     <button
                       type="button"
                       onClick={handleSaveSearch}
                       disabled={isRunning}
-                      className="inline-flex h-[34px] flex-1 items-center justify-center gap-2 rounded-[4px] border border-[#DFE3EA] bg-[#E5E7EB] text-[13px] font-medium text-[#374151] transition-colors hover:bg-[#F8FAFC] disabled:opacity-60"
+                      className="inline-flex h-[34px] min-w-0 flex-1 items-center justify-center gap-2 rounded-[4px] border border-[#DFE3EA] bg-[#E5E7EB] px-2 text-[13px] font-medium text-[#374151] transition-colors hover:bg-[#F8FAFC] disabled:opacity-60"
                     >
                       <Save className="h-3.5 w-3.5" strokeWidth={1.75} />
                       Save Search
@@ -302,7 +362,8 @@ export function FindPeopleModal({
                       type="button"
                       onClick={handlePreview}
                       disabled={isRunning}
-                      className="inline-flex h-[34px] flex-[1.5] items-center justify-center gap-2 rounded-[4px] bg-[#1F2937] text-[13px] font-medium text-white transition-colors hover:bg-[#111827] disabled:opacity-80"
+                      title="Preview Result (⌘+Enter)"
+                      className="inline-flex h-[34px] min-w-0 flex-[1.5] items-center justify-center gap-2 rounded-[4px] bg-[#1F2937] px-2 text-[13px] font-medium text-white transition-colors hover:bg-[#111827] disabled:opacity-80"
                     >
                       {isRunning ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -328,13 +389,39 @@ export function FindPeopleModal({
                     </div>
                   </div>
 
+                  {activeFilters.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 border-b border-[#E5E7EB] px-5 py-2.5">
+                      <span className="text-[11px] font-medium text-[#697386]">
+                        Active filters
+                      </span>
+                      {activeFilters.map((field) => (
+                        <span
+                          key={field.id}
+                          className="inline-flex h-6 max-w-[200px] items-center gap-1 rounded-full bg-[#EFF6FF] px-2 text-[11px] font-medium text-[#1A56DB]"
+                        >
+                          <span className="truncate">
+                            {field.label}: {filterValues[field.id]}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeFilter(field.id)}
+                            className="shrink-0 rounded-full p-0.5 text-[#1A56DB]/70 transition-colors hover:bg-[#DBEAFE] hover:text-[#1A56DB]"
+                            aria-label={`Remove ${field.label} filter`}
+                          >
+                            <X className="h-3 w-3" strokeWidth={2} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   <AgentPipeline
                     status={status}
                     activeStepIndex={activeStepIndex}
                   />
 
                   {showEmptyState ? (
-                    <div className="mr-[30px] flex h-[520px] max-h-full min-h-0 flex-col overflow-hidden rounded-[6px] rounded-l-none border border-l-0 border-[#E8EBF0] bg-white">
+                    <div className="mx-4 mb-4 flex min-h-[280px] flex-1 flex-col overflow-hidden rounded-[6px] border border-[#E8EBF0] bg-white lg:mx-0 lg:mb-0 lg:mr-[30px] lg:h-[520px] lg:max-h-full lg:rounded-l-none lg:border-l-0">
                       <div className="shrink-0 overflow-x-auto overflow-y-hidden border-b border-[#EEF0F3] bg-[#FAFBFC]">
                         <table className="w-max min-w-full">
                           <thead>
@@ -352,7 +439,7 @@ export function FindPeopleModal({
                           </thead>
                         </table>
                       </div>
-                      <div className="flex flex-1 flex-col items-center justify-center px-8 pb-[112px] pt-10 text-center">
+                      <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center lg:px-8 lg:pb-[112px] lg:pt-10">
                         <Image
                           src="/images/empty-illustration.png"
                           alt=""
@@ -384,9 +471,9 @@ export function FindPeopleModal({
       </AnimatePresence>
 
       <Toast
-        message="Search saved — available in Saved Search"
-        visible={saveToastVisible}
-        onDismiss={() => setSaveToastVisible(false)}
+        message={toast.message}
+        visible={toast.visible}
+        onDismiss={() => setToast({ visible: false, message: "" })}
       />
     </>
   );

@@ -8,6 +8,42 @@ import { GridTableRow } from "./GridTableRow";
 
 type GridTab = "all" | "starred";
 
+function getAncestorRows(row: GridRow, rows: GridRow[]): GridRow[] {
+  if (!row.indentLevel || row.indentLevel === 0) {
+    return [];
+  }
+
+  const ancestors: GridRow[] = [];
+  const rowIndex = rows.findIndex((item) => item.id === row.id);
+  let nextAncestorIndent = row.indentLevel;
+
+  for (let index = rowIndex - 1; index >= 0; index -= 1) {
+    const candidate = rows[index];
+    const candidateIndent = candidate.indentLevel ?? 0;
+
+    if (candidateIndent < nextAncestorIndent) {
+      ancestors.unshift(candidate);
+      nextAncestorIndent = candidateIndent;
+    }
+  }
+
+  return ancestors;
+}
+
+function isChildRowVisible(row: GridRow, rows: GridRow[]): boolean {
+  return getAncestorRows(row, rows).every((ancestor) =>
+    ancestor.iconType === "workbook" ? ancestor.isExpanded ?? false : true,
+  );
+}
+
+function isIncludedInStarredTab(row: GridRow, rows: GridRow[]): boolean {
+  if (row.starred) {
+    return true;
+  }
+
+  return getAncestorRows(row, rows).some((ancestor) => ancestor.starred);
+}
+
 interface MainGridProps {
   rows: GridRow[];
   onRowsChange?: (rows: GridRow[]) => void;
@@ -27,15 +63,10 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
     const query = searchQuery.trim().toLowerCase();
     return optimisticRows.filter((row) => {
       const matchesTab =
-        activeTab === "all" ? true : row.starred;
+        activeTab === "all" ? true : isIncludedInStarredTab(row, optimisticRows);
       const matchesSearch =
         query.length === 0 || row.name.toLowerCase().includes(query);
-      const parentVisible =
-        row.indentLevel === undefined ||
-        row.indentLevel === 0 ||
-        optimisticRows.some(
-          (r) => r.iconType === "workbook" && r.isExpanded,
-        );
+      const parentVisible = isChildRowVisible(row, optimisticRows);
       return matchesTab && matchesSearch && parentVisible;
     });
   }, [optimisticRows, activeTab, searchQuery]);
@@ -52,8 +83,22 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
     });
   };
 
+  const handleToggleExpand = (id: string) => {
+    const nextRows = rows.map((row) =>
+      row.id === id && row.iconType === "workbook"
+        ? { ...row, isExpanded: !row.isExpanded }
+        : row,
+    );
+
+    startTransition(() => {
+      applyOptimisticRows(nextRows);
+      setRows(nextRows);
+      onRowsChange?.(nextRows);
+    });
+  };
+
   return (
-    <section className="pt-1">
+    <section className="min-w-0 pt-1">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex w-fit items-center border-b border-[#DFE3EA]">
           <button
@@ -82,8 +127,8 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="relative flex-1 sm:w-[360px] sm:flex-none">
+        <div className="flex w-full min-w-0 items-center gap-3 lg:w-auto">
+          <div className="relative min-w-0 flex-1 sm:w-[360px] sm:flex-none">
             <Search
               className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
               strokeWidth={2}
@@ -107,16 +152,16 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
       </div>
 
       <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[900px] table-fixed">
+        <table className="w-full min-w-[560px] table-fixed md:min-w-[900px]">
           <colgroup>
-            <col className="w-[61%]" />
-            <col className="w-[18%]" />
-            <col className="w-[13%]" />
-            <col className="w-[8%]" />
+            <col className="w-[78%] md:w-[61%]" />
+            <col className="hidden md:table-column md:w-[18%]" />
+            <col className="hidden md:table-column md:w-[13%]" />
+            <col className="w-[22%] md:w-[8%]" />
           </colgroup>
           <thead>
             <tr className="border-b border-t border-[#E7EAF0]">
-              <th className="h-11 pl-12 pr-4 text-left">
+              <th className="h-11 pl-4 pr-4 text-left md:pl-12">
                 <div className="flex items-center gap-2 text-sm font-semibold leading-5 text-[#253041]">
                   Name
                   <ArrowUp className="h-4 w-4 text-[#253041]" strokeWidth={2.2} />
@@ -128,7 +173,7 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
               <th className="hidden h-11 pr-4 text-left text-sm font-semibold leading-5 text-[#253041] md:table-cell">
                 Last edited
               </th>
-              <th className="h-11 pr-5 text-right text-sm font-semibold leading-5 text-[#253041]">
+              <th className="h-11 pr-4 text-right text-sm font-semibold leading-5 text-[#253041] md:pr-5">
                 Actions
               </th>
             </tr>
@@ -140,6 +185,7 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
                   key={row.id}
                   row={row}
                   onToggleStar={handleToggleStar}
+                  onToggleExpand={handleToggleExpand}
                 />
               ))
             ) : (

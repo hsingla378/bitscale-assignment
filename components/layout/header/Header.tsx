@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Menu } from "lucide-react";
 import { Work_Sans } from "next/font/google";
 import { PiCoinsDuotone } from "react-icons/pi";
 
@@ -18,32 +19,25 @@ const PROFILE_IMAGE = "/images/profiles/himanshu.webp";
 
 export function Header({ onMenuClick }: HeaderProps) {
   return (
-    <header className="flex h-[var(--header-height)] shrink-0 items-center border-b border-[var(--border)] bg-white px-4 md:px-5">
+    <header className="flex h-[var(--header-height)] shrink-0 items-center gap-2 border-b border-[var(--border)] bg-white px-3 sm:px-4 md:px-5">
       <button
         type="button"
         onClick={onMenuClick}
-        className="rounded-md p-2 text-zinc-500 hover:bg-zinc-100 lg:hidden"
+        className="-ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 lg:hidden"
         aria-label="Open sidebar"
       >
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path
-            d="M3 5H17M3 10H17M3 15H17"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        <Menu className="h-5 w-5" strokeWidth={1.8} />
       </button>
 
-      <div className="ml-auto flex shrink-0 items-center gap-4">
-        <div className="flex h-[34px] items-center gap-3 rounded-sm bg-[#EDF3EC] py-1 px-2">
+      <div className="ml-auto flex min-w-0 shrink-0 items-center gap-2 sm:gap-4">
+        <div className="flex h-[34px] min-w-0 items-center gap-2 rounded-sm bg-[#EDF3EC] px-2 py-1 sm:gap-3">
           <PiCoinsDuotone className="h-4 w-4 shrink-0 text-[#438361]" />
           <span
-            className={`${workSansMedium.className} whitespace-nowrap text-sm tabular-nums text-[#438361]`}
+            className={`${workSansMedium.className} min-w-0 whitespace-nowrap text-xs tabular-nums text-[#438361] sm:text-sm`}
           >
             {CREDITS_USED}/{CREDITS_TOTAL}
           </span>
-          <span className="flex h-[22px] shrink-0 items-center rounded-[8.5px] bg-[#438361] p-3 text-sm font-medium leading-none text-white">
+          <span className="hidden h-[22px] shrink-0 items-center rounded-[8.5px] bg-[#438361] px-3 text-sm font-medium leading-none text-white min-[460px]:flex">
             Booster Plan
           </span>
         </div>
