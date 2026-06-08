@@ -62,9 +62,9 @@ export function OnboardingCard({
         </span>
       </div>
 
-      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F4F6]">
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E7EB]">
         <motion.div
-          className="h-full rounded-full bg-[#347FA9]"
+          className="h-full rounded-full bg-[#438361]"
           initial={false}
           animate={{ width: `${displayProgress}%` }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
