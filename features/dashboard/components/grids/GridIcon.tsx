@@ -1,66 +1,97 @@
-import { Building2, Download, Users } from "lucide-react";
+import Image from "next/image";
+import { Building2, Compass, Download, Users } from "lucide-react";
 import type { GridRow } from "../../types";
-import { cn } from "@/lib/utils";
 
 const base =
-  "flex h-[21px] w-[21px] items-center justify-center rounded-md bg-zinc-100";
+  "flex h-[22px] w-[22px] items-center justify-center rounded-[7px] bg-white shadow-[0_1px_4px_rgba(16,24,40,0.12)] ring-1 ring-black/[0.04]";
+
+const brandIcons: Partial<Record<GridRow["iconType"], string>> = {
+  linkedin: "/images/linkedin.jpg",
+  maps: "/images/googlemaps.png",
+  google: "/images/google.jpg",
+  hubspot: "/images/hubspot.png",
+};
 
 interface GridIconProps {
   type: GridRow["iconType"];
 }
 
+function BrandIcon({ src, alt }: { src: string; alt: string }) {
+  const isPng = src.endsWith(".png");
+
+  if (isPng) {
+    return (
+      <div className={base}>
+        <Image
+          src={src}
+          alt={alt}
+          width={22}
+          height={22}
+          className="h-full w-full object-contain p-0.5"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={22}
+      height={22}
+      className="h-[22px] w-[22px] shrink-0 rounded-[7px] object-cover"
+    />
+  );
+}
+
 export function GridIcon({ type }: GridIconProps) {
+  const brandSrc = brandIcons[type];
+  if (brandSrc) {
+    return <BrandIcon src={brandSrc} alt={`${type} icon`} />;
+  }
+
   switch (type) {
     case "building":
       return (
         <div className={base}>
-          <Building2 className="h-2.5 w-2.5 text-zinc-600" strokeWidth={2} />
+          <Building2 className="h-3 w-3 text-[#3f8f66]" strokeWidth={1.9} />
         </div>
       );
     case "download":
       return (
         <div className={base}>
-          <Download className="h-2.5 w-2.5 text-zinc-600" strokeWidth={2} />
+          <Download className="h-3 w-3 text-[#aa6f59]" strokeWidth={1.9} />
         </div>
       );
     case "users":
       return (
         <div className={base}>
-          <Users className="h-2.5 w-2.5 text-zinc-600" strokeWidth={2} />
+          <Users className="h-3 w-3 text-[#9b62cf]" strokeWidth={1.9} />
         </div>
       );
-    case "linkedin":
-      return (
-        <div className={cn(base, "bg-[#0A66C2]/10")}>
-          <span className="text-[8px] font-bold text-[#0A66C2]">in</span>
-        </div>
-      );
-    case "google":
+    case "salesnav":
       return (
         <div className={base}>
-          <span className="text-[9px] font-bold text-zinc-600">G</span>
-        </div>
-      );
-    case "hubspot":
-      return (
-        <div className={cn(base, "bg-[#FF7A59]/10")}>
-          <span className="text-[8px] font-bold text-[#FF7A59]">H</span>
+          <Compass className="h-3 w-3 text-[#0A8DCD]" strokeWidth={2} />
         </div>
       );
     case "factors":
       return (
-        <div className={cn(base, "bg-violet-100")}>
-          <span className="text-[8px] font-bold text-violet-600">F</span>
+        <div className={base}>
+          <span className="text-[11px] font-bold leading-none text-[#ff5364]">F</span>
         </div>
       );
     default:
       return (
-        <div className="flex -space-x-1">
+        <div className="flex -space-x-2">
           <div className={base}>
-            <Users className="h-2.5 w-2.5 text-zinc-600" strokeWidth={2} />
+            <Users className="h-3 w-3 text-[#9b62cf]" strokeWidth={1.9} />
           </div>
-          <div className={cn(base, "bg-[#FF7A59]/10")}>
-            <span className="text-[7px] font-bold text-[#FF7A59]">H</span>
+          <div className={base}>
+            <Compass className="h-3 w-3 text-[#ff6f4f]" strokeWidth={1.9} />
+          </div>
+          <div className={base}>
+            <Building2 className="h-3 w-3 text-[#3f8f66]" strokeWidth={1.9} />
           </div>
         </div>
       );

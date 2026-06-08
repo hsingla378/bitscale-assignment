@@ -10,9 +10,20 @@ export interface GridRow {
   id: string;
   name: string;
   editedBy: string;
+  avatarUrl?: string;
   lastEdited: string;
   starred: boolean;
-  iconType: "workbook" | "linkedin" | "building" | "download" | "users" | "google" | "hubspot" | "factors";
+  iconType:
+    | "workbook"
+    | "linkedin"
+    | "salesnav"
+    | "building"
+    | "download"
+    | "users"
+    | "maps"
+    | "google"
+    | "hubspot"
+    | "factors";
   indentLevel?: number;
   isExpanded?: boolean;
 }

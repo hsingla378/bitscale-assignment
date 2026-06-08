@@ -58,7 +58,7 @@ export function VideoCard() {
                 "rounded-full transition-all duration-200",
                 index === activeSlide
                   ? "h-1.5 w-6 bg-[#347FA9]"
-                  : "h-1.5 w-1.5 bg-[#8DBAD0] hover:bg-[var(--accent-muted)]/80",
+                  : "h-1.5 w-1.5 bg-[#8DBAD0] hover:bg-[#347FA9]/80",
               )}
             />
           ))}

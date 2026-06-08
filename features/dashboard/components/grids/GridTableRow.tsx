@@ -17,19 +17,24 @@ export function GridTableRow({ row, onToggleStar }: GridTableRowProps) {
   const ExpandIcon = row.isExpanded ? ChevronDown : ChevronRight;
 
   return (
-    <tr className="group border-b border-[var(--border)] transition-colors hover:bg-zinc-50/80">
-      <td className="py-2.5 pl-0 pr-4">
+    <tr
+      className={cn(
+        "group h-11 border-b border-[#ECEFF3] transition-colors hover:bg-[#F7F8FA]",
+        Number(row.id) <= 3 && "bg-[#F8F9FB]",
+      )}
+    >
+      <td className="pl-4 pr-4">
         <div
-          className="flex min-w-0 items-center gap-2"
-          style={{ paddingLeft: `${indent * 20}px` }}
+          className="flex min-w-0 items-center gap-2.5"
+          style={{ paddingLeft: `${indent * 22}px` }}
         >
           {isParent ? (
             <ExpandIcon
-              className="h-3.5 w-3.5 shrink-0 text-zinc-400"
-              strokeWidth={1.75}
+              className="h-4 w-4 shrink-0 text-[#253041]"
+              strokeWidth={2.2}
             />
           ) : (
-            <span className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="h-4 w-4 shrink-0" aria-hidden="true" />
           )}
           <button
             type="button"
@@ -39,36 +44,37 @@ export function GridTableRow({ row, onToggleStar }: GridTableRowProps) {
           >
             <Star
               className={cn(
-                "h-3.5 w-3.5 transition-colors duration-150",
+                "h-4 w-4 transition-colors duration-150",
                 row.starred
-                  ? "fill-amber-400 text-amber-400"
-                  : "text-zinc-300 group-hover:text-zinc-400",
+                  ? "text-[#FFB020]"
+                  : "text-[#A5AFBE] group-hover:text-[#7E8798]",
               )}
-              strokeWidth={1.75}
+              fill="none"
+              strokeWidth={2}
             />
           </button>
           <GridIcon type={row.iconType} />
-          <span className="truncate text-sm font-normal text-[#0A0A0A]">
+          <span className="truncate pl-9 text-sm font-normal leading-5 text-[#253041]">
             {row.name}
           </span>
         </div>
       </td>
-      <td className="hidden whitespace-nowrap py-2.5 pr-4 md:table-cell">
-        <div className="flex items-center gap-2">
-          <UserAvatar name={row.editedBy} />
-          <span className="text-sm text-zinc-700">{row.editedBy}</span>
+      <td className="hidden whitespace-nowrap pr-4 md:table-cell">
+        <div className="flex items-center gap-2.5">
+          <UserAvatar name={row.editedBy} src={row.avatarUrl} size="sm" />
+          <span className="text-sm font-normal leading-5 text-[#253041]">{row.editedBy}</span>
         </div>
       </td>
-      <td className="hidden whitespace-nowrap py-2.5 pr-4 text-sm text-zinc-600 md:table-cell">
+      <td className="hidden whitespace-nowrap pr-4 text-sm font-normal leading-5 text-[#253041] md:table-cell">
         {row.lastEdited}
       </td>
-      <td className="py-2 pr-4 text-right">
+      <td className="pr-5 text-right">
         <button
           type="button"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#253041] transition-colors hover:bg-[#EEF1F5]"
           aria-label="Row actions"
         >
-          <MoreHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} />
+          <MoreHorizontal className="h-4 w-4" strokeWidth={2.4} />
         </button>
       </td>
     </tr>

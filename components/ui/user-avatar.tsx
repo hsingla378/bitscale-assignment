@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 interface UserAvatarProps {
   name: string;
+  src?: string;
   size?: "sm" | "md";
   className?: string;
   colorClassName?: string;
@@ -15,10 +16,22 @@ const sizeClasses = {
 
 export function UserAvatar({
   name,
+  src,
   size = "sm",
   className,
   colorClassName,
 }: UserAvatarProps) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt=""
+        className={cn("shrink-0 rounded-full object-cover", sizeClasses[size], className)}
+        aria-hidden="true"
+      />
+    );
+  }
+
   return (
     <div
       className={cn(
