@@ -1,5 +1,12 @@
-import { Coins } from "lucide-react";
-import { UserAvatar } from "@/components/ui/user-avatar";
+import Image from "next/image";
+import { Work_Sans } from "next/font/google";
+import { PiCoinsDuotone } from "react-icons/pi";
+
+const workSansMedium = Work_Sans({
+  subsets: ["latin"],
+  weight: "500",
+});
+
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -7,6 +14,7 @@ interface HeaderProps {
 
 const CREDITS_USED = 450_000;
 const CREDITS_TOTAL = 5_500_000;
+const PROFILE_IMAGE = "/images/profiles/himanshu.webp";
 
 export function Header({ onMenuClick }: HeaderProps) {
   return (
@@ -27,27 +35,27 @@ export function Header({ onMenuClick }: HeaderProps) {
         </svg>
       </button>
 
-      <div className="ml-auto flex shrink-0 items-center gap-2.5">
-        <div className="relative flex h-[25px] min-w-[152px] items-center gap-1.5 rounded-full border border-[var(--success-border)] bg-[var(--success-light)] px-2.5">
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-[var(--success-border)]/60"
-            style={{ width: `${(CREDITS_USED / CREDITS_TOTAL) * 100}%` }}
-            aria-hidden="true"
-          />
-          <Coins className="relative z-10 h-3.5 w-3.5 shrink-0 text-[var(--success)]" strokeWidth={2} />
-          <span className="relative z-10 whitespace-nowrap text-[11px] font-medium tabular-nums text-zinc-700 sm:text-xs">
+      <div className="ml-auto flex shrink-0 items-center gap-4">
+        <div className="flex h-[34px] items-center gap-3 rounded-sm bg-[#EDF3EC] py-1 px-2">
+          <PiCoinsDuotone className="h-4 w-4 shrink-0 text-[#438361]" />
+          <span
+            className={`${workSansMedium.className} whitespace-nowrap text-sm tabular-nums text-[#438361]`}
+          >
             {CREDITS_USED}/{CREDITS_TOTAL}
           </span>
+          <span className="flex h-[22px] shrink-0 items-center rounded-[8.5px] bg-[#438361] p-3 text-sm font-medium leading-none text-white">
+            Booster Plan
+          </span>
         </div>
-        <span className="shrink-0 rounded-full border border-[var(--success-border)] bg-[var(--success-light)] px-2.5 py-1 text-xs font-medium text-[var(--success-text)]">
-          Booster Plan
-        </span>
-        <UserAvatar
-          name="Tim"
-          size="md"
-          colorClassName="bg-gradient-to-br from-sky-300 to-blue-500"
-          className="ring-2 ring-white"
-        />
+        <div className="relative h-[34px] w-[34px] shrink-0 overflow-hidden rounded-full ring-2 ring-white">
+          <Image
+            src={PROFILE_IMAGE}
+            alt="Profile"
+            fill
+            className="object-cover"
+            sizes="34px"
+          />
+        </div>
       </div>
     </header>
   );
