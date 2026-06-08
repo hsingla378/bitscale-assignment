@@ -1,7 +1,38 @@
 import type { NavGroup } from "@/types/navigation";
+import type { Workspace } from "@/types/workspace";
 import type { FilterField, GridRow, OnboardingTask } from "../types";
 
-export const workspaceName = "GTM Spaces";
+export const workspaces: Workspace[] = [
+  {
+    id: "gtm-spaces",
+    name: "GTM Spaces",
+    email: "tim@bitscale.io",
+    isDefault: true,
+    members: [
+      {
+        id: "abhinay",
+        name: "Abhinay",
+        avatarUrl: "/images/profiles/Abhinay Bitscale.jpeg",
+      },
+      {
+        id: "sanket",
+        name: "Sanket",
+        avatarUrl: "/images/profiles/Sanket Bitscale.jpeg",
+      },
+      {
+        id: "yash",
+        name: "Yash",
+        avatarUrl: "/images/profiles/Yash Bitscale.png",
+      },
+    ],
+  },
+  {
+    id: "himanshu-workspace",
+    name: "himanshu's Workspace",
+    email: "himanshu@qualti.io",
+    members: [{ id: "himanshu", name: "himanshu" }],
+  },
+];
 
 export const navGroups: NavGroup[] = [
   {
@@ -9,7 +40,7 @@ export const navGroups: NavGroup[] = [
     label: "Home",
     items: [
       { id: "dashboard", label: "My Dashboard", href: "#", icon: "layout-dashboard", active: true },
-      { id: "playbooks", label: "Playbooks", href: "#", icon: "book-closed", badge: "New" },
+      { id: "playbooks", label: "Playbooks", href: "#", icon: "book", badge: "New", disabled: true },
       { id: "integrations", label: "Integrations", href: "#", icon: "intersect" },
     ],
   },

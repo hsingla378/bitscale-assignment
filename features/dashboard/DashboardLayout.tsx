@@ -11,7 +11,7 @@ import {
   gridRows,
   navGroups,
   onboardingTasks as initialOnboardingTasks,
-  workspaceName,
+  workspaces,
 } from "./data/mock-data";
 
 export function DashboardLayout() {
@@ -23,7 +23,7 @@ export function DashboardLayout() {
     <div className="min-h-dvh bg-[var(--background)]">
       <Sidebar
         groups={navGroups}
-        workspaceName={workspaceName}
+        workspaces={workspaces}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />

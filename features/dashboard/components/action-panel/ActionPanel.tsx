@@ -28,7 +28,7 @@ export function ActionPanel({ onFindPeopleClick, className }: ActionPanelProps) 
       <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
         <button
           type="button"
-          className="inline-flex h-[34px] items-center gap-2 rounded-lg border border-[var(--border)] bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+          className="inline-flex h-[34px] items-center gap-2 rounded-sm border border-[var(--border)] bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
         >
           <Building2 className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
           Find Companies
@@ -36,14 +36,14 @@ export function ActionPanel({ onFindPeopleClick, className }: ActionPanelProps) 
         <button
           type="button"
           onClick={onFindPeopleClick}
-          className="inline-flex h-[34px] items-center gap-2 rounded-lg border border-[var(--border)] bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+          className="inline-flex h-[34px] items-center gap-2 rounded-sm border border-[var(--border)] bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
         >
           <Users className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
           Find People
         </button>
         <button
           type="button"
-          className="inline-flex h-[35px] items-center gap-2 rounded-lg bg-[var(--primary-button)] px-3.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+          className="inline-flex h-[35px] items-center gap-2 rounded-sm bg-[var(--primary-button)] px-3.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
         >
           <Plus className="h-3.5 w-3.5" strokeWidth={2} />
           New Grid

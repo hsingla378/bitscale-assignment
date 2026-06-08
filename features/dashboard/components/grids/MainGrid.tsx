@@ -93,12 +93,12 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search grids and workbooks..."
-              className="h-9 w-full rounded-lg border border-[var(--border)] bg-white pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
+              className="h-9 w-full rounded-sm border border-[var(--border)] bg-white pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             />
           </div>
           <button
             type="button"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] text-zinc-500 transition-colors hover:bg-zinc-50 hover:text-zinc-700"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] text-zinc-500 transition-colors hover:bg-zinc-50 hover:text-zinc-700"
             aria-label="Toggle list view"
           >
             <List className="h-3.5 w-3.5" strokeWidth={1.75} />

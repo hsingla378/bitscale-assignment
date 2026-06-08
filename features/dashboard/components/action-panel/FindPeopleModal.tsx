@@ -198,7 +198,7 @@ export function FindPeopleModal({
                             }))
                           }
                           placeholder={keywordField.placeholder}
-                          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
+                          className="w-full rounded-sm border border-[var(--border)] bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
                         />
                       </div>
                     )}
@@ -242,7 +242,7 @@ export function FindPeopleModal({
                                 }))
                               }
                               placeholder={field.placeholder}
-                              className="mt-2 w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
+                              className="mt-2 w-full rounded-sm border border-[var(--border)] bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
                             />
                           )}
                         </div>
@@ -255,7 +255,7 @@ export function FindPeopleModal({
                       type="button"
                       onClick={handleSaveSearch}
                       disabled={isRunning}
-                      className="inline-flex h-[34px] flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-white text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-60"
+                      className="inline-flex h-[34px] flex-1 items-center justify-center gap-2 rounded-sm border border-[var(--border)] bg-white text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-60"
                     >
                       <Save className="h-3.5 w-3.5" strokeWidth={1.75} />
                       Save Search
@@ -264,7 +264,7 @@ export function FindPeopleModal({
                       type="button"
                       onClick={handlePreview}
                       disabled={isRunning}
-                      className="inline-flex h-[34px] flex-[1.5] items-center justify-center gap-2 rounded-lg bg-[var(--primary-button)] text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-80"
+                      className="inline-flex h-[34px] flex-[1.5] items-center justify-center gap-2 rounded-sm bg-[var(--primary-button)] text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-80"
                     >
                       {isRunning ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />

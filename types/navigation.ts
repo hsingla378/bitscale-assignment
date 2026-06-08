@@ -5,6 +5,7 @@ export interface NavItem {
   icon: string;
   badge?: string;
   active?: boolean;
+  disabled?: boolean;
 }
 
 export interface NavGroup {

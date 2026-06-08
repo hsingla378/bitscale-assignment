@@ -9,16 +9,19 @@ import {
   MapPin,
   Search,
   Settings,
-  BookMarked,
+  Book,
   User,
   Users,
   type LucideIcon,
 } from "lucide-react";
+import { PiIntersectDuotone } from "react-icons/pi";
+import type { IconType } from "react-icons";
 
-const iconMap: Record<string, LucideIcon> = {
+
+const iconMap: Record<string, LucideIcon | IconType> = {
   "layout-dashboard": LayoutDashboard,
-  "book-closed": BookMarked,
-  intersect: Link2,
+  "book": Book,
+  intersect: PiIntersectDuotone,
   "book-open": BookOpen,
   settings: Settings,
   search: Search,
@@ -31,6 +34,6 @@ const iconMap: Record<string, LucideIcon> = {
   layers: Layers,
 };
 
-export function getNavIcon(name: string): LucideIcon {
+export function getNavIcon(name: string): LucideIcon | IconType {
   return iconMap[name] ?? LayoutDashboard;
 }
