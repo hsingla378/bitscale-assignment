@@ -53,17 +53,17 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
   };
 
   return (
-    <section>
-      <div className="flex flex-col gap-3 border-b border-[var(--border)] sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-6">
+    <section className="pt-1">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex w-fit items-center border-b border-[#DFE3EA]">
           <button
             type="button"
             onClick={() => setActiveTab("all")}
             className={cn(
-              "-mb-px border-b-2 py-3 text-sm font-medium transition-colors",
+              "-mb-px min-w-[108px] border-b-2 px-0 pb-3 pt-0 text-center text-sm font-medium leading-5 transition-colors",
               activeTab === "all"
-                ? "border-[var(--accent)] text-[#0A0A0A]"
-                : "border-transparent text-[#6B7280] hover:text-zinc-900",
+                ? "border-[#246BFE] text-[#1A56DB]"
+                : "border-transparent text-[#707786] hover:text-[#253041]",
             )}
           >
             My Grids
@@ -72,57 +72,63 @@ export function MainGrid({ rows: initialRows, onRowsChange }: MainGridProps) {
             type="button"
             onClick={() => setActiveTab("starred")}
             className={cn(
-              "-mb-px border-b-2 py-3 text-sm font-medium transition-colors",
+              "-mb-px min-w-[108px] border-b-2 px-0 pb-3 pt-0 text-center text-sm font-medium leading-5 transition-colors",
               activeTab === "starred"
-                ? "border-[var(--accent)] text-[#0A0A0A]"
-                : "border-transparent text-[#6B7280] hover:text-zinc-900",
+                ? "border-[#246BFE] text-[#1A56DB]"
+                : "border-transparent text-[#707786] hover:text-[#253041]",
             )}
           >
             Starred
           </button>
         </div>
 
-        <div className="flex items-center gap-2 py-3 sm:py-0">
-          <div className="relative flex-1 sm:w-[286px] sm:flex-none">
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1 sm:w-[360px] sm:flex-none">
             <Search
-              className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"
-              strokeWidth={1.75}
+              className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
+              strokeWidth={2}
             />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search grids and workbooks..."
-              className="h-9 w-full rounded-sm border border-[var(--border)] bg-white pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
+              className="h-10 w-full rounded-sm border-0 bg-[#F4F5F7] pl-10 pr-3.5 text-sm font-normal text-[#253041] outline-none placeholder:text-[#7E8798] focus:ring-2 focus:ring-[#246BFE]/20"
             />
           </div>
           <button
             type="button"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] text-zinc-500 transition-colors hover:bg-zinc-50 hover:text-zinc-700"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4F5F7] text-[#253041] transition-colors hover:bg-[#EBEEF3]"
             aria-label="Toggle list view"
           >
-            <List className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <List className="h-[18px] w-[18px]" strokeWidth={2.2} />
           </button>
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px]">
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[900px] table-fixed">
+          <colgroup>
+            <col className="w-[61%]" />
+            <col className="w-[18%]" />
+            <col className="w-[13%]" />
+            <col className="w-[8%]" />
+          </colgroup>
           <thead>
-            <tr className="border-b border-[var(--border)]">
-              <th className="py-2.5 pl-0 pr-4 text-left">
-                <div className="flex items-center gap-1.5 text-sm font-medium text-[#6B7280]">
+            <tr className="border-b border-t border-[#E7EAF0]">
+              <th className="h-11 pl-12 pr-4 text-left">
+                <div className="flex items-center gap-2 text-sm font-semibold leading-5 text-[#253041]">
                   Name
-                  <ArrowUp className="h-3 w-3 text-zinc-400" strokeWidth={2} />
+                  <ArrowUp className="h-4 w-4 text-[#253041]" strokeWidth={2.2} />
                 </div>
               </th>
-              <th className="hidden py-2.5 pr-4 text-left text-sm font-medium text-[#6B7280] md:table-cell">
+              <th className="hidden h-11 pr-4 text-left text-sm font-semibold leading-5 text-[#253041] md:table-cell">
                 Edited by
               </th>
-              <th className="hidden py-2.5 pr-4 text-left text-sm font-medium text-[#6B7280] md:table-cell">
+              <th className="hidden h-11 pr-4 text-left text-sm font-semibold leading-5 text-[#253041] md:table-cell">
                 Last edited
               </th>
-              <th className="py-2.5 pr-4 text-right text-sm font-medium text-[#6B7280]">
+              <th className="h-11 pr-5 text-right text-sm font-semibold leading-5 text-[#253041]">
                 Actions
               </th>
             </tr>
