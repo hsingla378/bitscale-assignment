@@ -1,6 +1,6 @@
 # Bitscale — Frontend Assignment
 
-Pixel-perfect implementation of the [Bitscale FE Assignment](https://www.figma.com/design/367XVj9MbZiT8PT93Bsudb/FE-Assigment--Copy-?node-id=0-1) dashboard, built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
+Implementation of the [Bitscale FE Assignment](https://www.figma.com/design/367XVj9MbZiT8PT93Bsudb/FE-Assigment--Copy-?node-id=0-1) dashboard, built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
 ## Quick start
 
@@ -100,30 +100,6 @@ Recommended: [Vercel](https://vercel.com) — connect your GitHub repo and deplo
 ```bash
 npm run build && npm start
 ```
-
-## Assignment submission checklist
-
-- [ ] Deploy to Vercel / Netlify / Firebase
-- [ ] Push to a public GitHub repo
-- [ ] Email Yash at yash@bitscale.ai with:
-  - Deployed URL
-  - GitHub repo link
-  - 2–3 sentences on your creative additions (BitAgent sim, optimistic UI, motion)
-
-## Commit roadmap (suggested)
-
-If you want a clean git history before submitting:
-
-1. `chore: initialize Next.js app with TypeScript and Tailwind`
-2. `chore: configure design tokens and cursor rules`
-3. `feat(layout): scaffold responsive dashboard shell`
-4. `feat(ui): implement sidebar, header, and static components`
-5. `feat(dashboard): add grids, widgets, and Find People modal`
-6. `style: pixel-perfect Figma alignment pass`
-7. `feat(ux): add BitAgent enrichment simulation`
-8. `feat(ux): add Framer Motion micro-interactions`
-9. `feat(state): optimistic UI for stars, tasks, and save search`
-10. `docs: README with architecture and creative touches`
 
 ---
 
