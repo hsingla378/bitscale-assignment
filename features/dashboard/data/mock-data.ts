@@ -162,7 +162,7 @@ export const filterFields: FilterField[] = [
     id: "keyword",
     label: "People Keyword",
     placeholder: "Enter single keyword here...",
-    icon: "search",
+    icon: "user-plus",
   },
   {
     id: "job-title",
@@ -198,6 +198,6 @@ export const filterFields: FilterField[] = [
     id: "management",
     label: "Management Level",
     placeholder: "E.g: Owner, Founder",
-    icon: "layers",
+    icon: "network",
   },
 ];

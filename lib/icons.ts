@@ -5,12 +5,13 @@ import {
   Globe,
   Layers,
   LayoutDashboard,
-  Link2,
   MapPin,
+  Network,
   Search,
   Settings,
   Book,
   User,
+  UserPlus,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -25,6 +26,7 @@ const iconMap: Record<string, LucideIcon | IconType> = {
   "book-open": BookOpen,
   settings: Settings,
   search: Search,
+  "user-plus": UserPlus,
   briefcase: Briefcase,
   globe: Globe,
   user: User,
@@ -32,6 +34,7 @@ const iconMap: Record<string, LucideIcon | IconType> = {
   "building-2": Building2,
   users: Users,
   layers: Layers,
+  network: Network,
 };
 
 export function getNavIcon(name: string): LucideIcon | IconType {
