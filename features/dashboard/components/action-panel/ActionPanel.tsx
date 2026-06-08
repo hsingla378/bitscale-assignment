@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, Plus, Users } from "lucide-react";
+import { Building2, Plus, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ActionPanelProps {
@@ -17,10 +17,10 @@ export function ActionPanel({ onFindPeopleClick, className }: ActionPanelProps) 
       )}
     >
       <div className="min-w-0">
-        <h1 className="text-[22px] font-semibold leading-tight tracking-tight text-zinc-900">
+        <h1 className="text-2xl font-semibold leading-8 tracking-[-0.4px] text-[#0A0A0A]">
           Welcome back, Tim!
         </h1>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm leading-5 text-[#6B7280]">
           Here&apos;s your daily scoop on Bitscale!
         </p>
       </div>
@@ -30,7 +30,7 @@ export function ActionPanel({ onFindPeopleClick, className }: ActionPanelProps) 
           type="button"
           className="inline-flex h-[34px] items-center gap-2 rounded-sm border border-[var(--border)] bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
         >
-          <Building2 className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
+          <Building2 className="h-3.5 w-3.5 text-[#438361]" strokeWidth={3} />
           Find Companies
         </button>
         <button
@@ -38,7 +38,7 @@ export function ActionPanel({ onFindPeopleClick, className }: ActionPanelProps) 
           onClick={onFindPeopleClick}
           className="inline-flex h-[34px] items-center gap-2 rounded-sm border border-[var(--border)] bg-white px-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
         >
-          <Users className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
+          <User className="h-3.5 w-3.5 text-[#8F65AF]" strokeWidth={3} />
           Find People
         </button>
         <button

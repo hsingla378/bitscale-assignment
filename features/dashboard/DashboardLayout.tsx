@@ -20,7 +20,7 @@ export function DashboardLayout() {
   const [tasks, setTasks] = useState<OnboardingTask[]>(initialOnboardingTasks);
 
   return (
-    <div className="min-h-dvh bg-[var(--background)]">
+    <div className="min-h-dvh">
       <Sidebar
         groups={navGroups}
         workspaces={workspaces}
@@ -28,11 +28,11 @@ export function DashboardLayout() {
         onClose={() => setSidebarOpen(false)}
       />
 
-      <div className="flex min-h-dvh min-w-0 flex-col bg-[var(--background)] lg:pl-[var(--sidebar-width)]">
+      <div className="flex min-h-dvh min-w-0 flex-col lg:pl-[var(--sidebar-width)]">
         <Header onMenuClick={() => setSidebarOpen(true)} />
 
         <main className="flex-1 overflow-y-auto p-4 md:p-[21px]">
-          <div className="flex w-full flex-col gap-6">
+          <div className="flex w-full flex-col gap-5">
             <ActionPanel onFindPeopleClick={() => setFindPeopleOpen(true)} />
             <WidgetCards tasks={tasks} onTasksChange={setTasks} />
             <MainGrid rows={gridRows} />

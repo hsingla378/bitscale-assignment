@@ -18,7 +18,7 @@ export function GridTableRow({ row, onToggleStar }: GridTableRowProps) {
 
   return (
     <tr className="group border-b border-[var(--border)] transition-colors hover:bg-zinc-50/80">
-      <td className="py-2 pl-4 pr-4">
+      <td className="py-2.5 pl-0 pr-4">
         <div
           className="flex min-w-0 items-center gap-2"
           style={{ paddingLeft: `${indent * 20}px` }}
@@ -48,7 +48,9 @@ export function GridTableRow({ row, onToggleStar }: GridTableRowProps) {
             />
           </button>
           <GridIcon type={row.iconType} />
-          <span className="truncate text-sm text-zinc-900">{row.name}</span>
+          <span className="truncate text-sm font-normal text-[#0A0A0A]">
+            {row.name}
+          </span>
         </div>
       </td>
       <td className="hidden whitespace-nowrap py-2.5 pr-4 md:table-cell">
