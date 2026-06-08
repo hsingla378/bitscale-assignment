@@ -82,13 +82,13 @@ export function PreviewResultsTable({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="flex-1 overflow-auto">
-        <table className="w-full min-w-[700px]">
+        <table className="w-max min-w-full">
           <thead className="sticky top-0 z-10 bg-zinc-50/95 backdrop-blur-sm">
             <tr className="border-b border-[var(--border)]">
               {TABLE_COLUMNS.map((col) => (
                 <th
                   key={col}
-                  className="px-4 py-3 text-left text-[11px] font-medium uppercase tracking-wide text-zinc-500"
+                  className="whitespace-nowrap px-4 py-3 text-left text-[11px] font-medium uppercase tracking-wide text-zinc-500"
                 >
                   {col}
                 </th>
