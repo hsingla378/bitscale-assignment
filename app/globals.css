@@ -6,15 +6,15 @@
   --background: #fafafa;
   --foreground: #18181b;
   --border: #e4e4e7;
-  --accent: #2563eb;
+  --accent: #1A56DB;
   --accent-light: #eff6ff;
   --success: #17b26a;
   --success-light: #ecfdf3;
   --success-border: #abefc6;
   --success-text: #067647;
   --muted: #71717a;
-  --muted-light: #a1a1aa;
-  --surface-muted: #f4f4f5;
+  --muted-light: #F3F4F6;
+  --surface-muted: #F3F4F6;
   --badge-warn: #fef9c3;
   --primary-button: #1f2937;
   --warning: #f97316;

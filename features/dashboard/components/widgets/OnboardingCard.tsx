@@ -44,7 +44,7 @@ export function OnboardingCard({
   return (
     <article className="flex min-h-[166px] flex-col rounded-xl border border-[var(--border)] bg-white p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-[33px] w-[33px] shrink-0 items-center justify-center rounded-lg bg-[var(--accent-light)]">
+        <div className="flex h-[33px] w-[33px] shrink-0 items-center justify-center rounded-sm bg-[var(--accent-light)]">
           <FileCheck
             className="h-[18px] w-[18px] text-[var(--accent)]"
             strokeWidth={1.75}

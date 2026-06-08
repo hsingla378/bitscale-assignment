@@ -1,19 +1,21 @@
 import { X } from "lucide-react";
-import { SidebarLogo, WorkspaceSwitcher } from "./SidebarLogo";
+import { SidebarLogo } from "./SidebarLogo";
 import { SidebarFooter, SidebarNav } from "./SidebarNav";
+import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 import type { NavGroup } from "@/types/navigation";
+import type { Workspace } from "@/types/workspace";
 import { cn } from "@/lib/utils";
 
 interface SidebarProps {
   groups: NavGroup[];
-  workspaceName: string;
+  workspaces: Workspace[];
   open?: boolean;
   onClose?: () => void;
 }
 
 export function Sidebar({
   groups,
-  workspaceName,
+  workspaces,
   open = false,
   onClose,
 }: SidebarProps) {
@@ -46,7 +48,7 @@ export function Sidebar({
           </button>
         </div>
 
-        <WorkspaceSwitcher name={workspaceName} />
+        <WorkspaceSwitcher workspaces={workspaces} />
         <SidebarNav groups={groups} />
         <SidebarFooter />
       </aside>
